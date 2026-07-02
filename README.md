@@ -1,73 +1,93 @@
 # MailGuard EDU
 
-MailGuard EDU is a lightweight Chrome Extension that helps VIT-AP students identify unofficial or external emails directly inside Gmail before interacting with them.
+MailGuard EDU is a lightweight Chrome extension that helps VIT-AP students identify unofficial or external emails directly inside Gmail before interacting with them.
 
-University inboxes are often flooded with internship promotions, training programs, third-party workshops, and external communications that appear similar to official university announcements. MailGuard EDU adds an additional trust layer inside Gmail to help students distinguish between official VIT communications and external senders.
+University inboxes are often flooded with internship promotions, training programs, third-party workshops, and external communications that closely resemble official university announcements. MailGuard EDU adds an additional trust layer inside Gmail by highlighting emails that do not originate from trusted university domains.
+
+---
+
+## Demo
+
+### Gmail Inbox Integration
+
+MailGuard EDU scans Gmail in real time and automatically flags emails coming from external domains.
+
+It highlights suspicious senders directly inside the inbox and provides one-click reporting for further investigation.
+
+![Gmail Integration](screenshots/gmail-demo.png)
+
+---
+
+### Chrome Extension Integration
+
+The extension runs locally inside Gmail and integrates seamlessly with Chrome's extension ecosystem.
+
+![Extension Menu](screenshots/extension-menu.png)
 
 ---
 
 ## Features
 
 ### External Sender Detection
-MailGuard scans Gmail inbox rows in real time and extracts sender domains directly from the DOM.
 
-Official VIT domains are automatically trusted:
+MailGuard extracts sender domains directly from Gmail and compares them against a configurable trusted domain list.
+
+Example trusted domains:
 
 - `vitap.ac.in`
-- additional trusted domains can be configured inside `config.js`
+- `gmail.com`
+- `google.com`
 
-All other senders are marked as external.
+Any sender outside the trusted list is flagged as an external sender.
 
 ---
 
 ### Visual Risk Indicators
 
-Suspicious senders receive:
+Flagged emails receive:
 
-- Red warning indicator
-- Highlighted email row
-- Sender warning tooltip
-- Domain visibility directly in the inbox
+- Red warning indicators
+- Inbox row highlighting
+- Warning tooltips
+- Immediate visual feedback before opening the email
 
-This allows students to identify potentially misleading emails without opening them.
+This allows students to quickly differentiate between official university communications and external emails.
 
 ---
 
-### One Click CDC Reporting
+### One-Click CDC Reporting
 
-MailGuard adds a `Report` button beside flagged emails.
+MailGuard injects a `Report` button beside flagged emails.
 
 Clicking the button automatically opens a pre-filled Gmail compose window addressed to:
 
-```
+```text
 patqueries.ap@vitap.ac.in
 ```
 
 including:
 
-- sender email
-- sender domain
-- investigation request template
+- Sender email
+- Sender domain
+- Investigation request template
 
 ---
 
-### Real Time Gmail Monitoring
+### Real-Time Gmail Monitoring
 
-Gmail dynamically updates the inbox without page reloads.
+Gmail dynamically updates inbox content without refreshing the page.
 
 MailGuard uses:
 
-- `MutationObserver`
+- MutationObserver API
 - DOM scanning
-- debounce logic
+- Debounced rescanning
 
 to continuously monitor new incoming emails as they appear.
 
 ---
 
-## Technical Implementation
-
-### Stack
+## Technical Stack
 
 - JavaScript
 - Chrome Extension Manifest V3
@@ -76,26 +96,26 @@ to continuously monitor new incoming emails as they appear.
 
 ---
 
-### Core Workflow
+## Workflow
 
 ```text
-New Gmail Email
-        ↓
+Incoming Email
+      ↓
 Extract Sender Email
-        ↓
-Extract Domain
-        ↓
+      ↓
+Extract Sender Domain
+      ↓
 Trusted Domain?
-   ┌──────────────┐
-   │     Yes      │
-   │ Ignore Email │
-   └──────────────┘
-        ↓ No
+ ┌──────────────┐
+ │     Yes      │
+ │ Ignore Email │
+ └──────────────┘
+      ↓ No
 Flag Email
-        ↓
+      ↓
 Add Warning Badge
-        ↓
-Add Report Button
+      ↓
+Inject Report Button
 ```
 
 ---
@@ -110,6 +130,10 @@ mailguard-edu/
 │   ├── icon32.png
 │   ├── icon48.png
 │   └── icon128.png
+│
+├── screenshots/
+│   ├── gmail-demo.png
+│   └── extension-menu.png
 │
 ├── banner.css
 ├── config.js
@@ -128,38 +152,29 @@ Clone the repository:
 git clone https://github.com/akash-1969/mailguard-edu.git
 ```
 
-Open Chrome:
+Open:
 
 ```text
 chrome://extensions
 ```
 
 - Enable Developer Mode
-- Click `Load unpacked`
+- Click **Load unpacked**
 - Select the `mailguard-edu` folder
 
-Open Gmail and MailGuard EDU will start scanning automatically.
+Open Gmail and MailGuard EDU will begin monitoring automatically.
 
 ---
 
-## Example
+## Motivation
 
-Before:
+University inboxes receive dozens of internship advertisements, training promotions, certification programs, and external communications every week.
 
-```text
-Google Software Internship 2027
-IBM Training Program
-Exclusive Internship Opportunity
-```
+MailGuard EDU was built around a simple question:
 
-After:
+> Is this email actually from my university?
 
-```text
-⚠ External Sender
-[Report]
-```
-
-Students can immediately distinguish between official university communication and third-party outreach.
+By surfacing that information directly where students read their emails, MailGuard helps students make trust decisions faster without leaving Gmail.
 
 ---
 
@@ -167,23 +182,11 @@ Students can immediately distinguish between official university communication a
 
 - Domain reputation scoring
 - Community trusted sender database
-- AI-powered sender explanations
 - Risk levels (Low, Medium, High)
-- CDC dashboard integration
 - Institution-specific trusted lists
-- Analytics for spam trends across campuses
-
----
-
-## Motivation
-
-The average university inbox receives dozens of internship advertisements, training promotions, and external opportunities every week.
-
-MailGuard EDU was built to answer a simple question:
-
-> Is this email actually from my university?
-
-By surfacing that information directly where students read their emails, MailGuard reduces confusion and helps students make faster trust decisions.
+- CDC dashboard integration
+- AI-powered sender explanations
+- Analytics for campus-wide spam trends
 
 ---
 
